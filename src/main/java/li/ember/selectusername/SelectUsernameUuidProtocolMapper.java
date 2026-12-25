@@ -65,7 +65,8 @@ public class SelectUsernameUuidProtocolMapper extends AbstractOIDCProtocolMapper
     protected void setClaim(IDToken token, ProtocolMapperModel mappingModel, UserSessionModel userSession, KeycloakSession keycloakSession,
                             ClientSessionContext clientSessionCtx) {
         String username;
-        if (userSession.getNote("selected_username").isEmpty()) {
+        if (userSession.getNote("selected_username") == null
+                || userSession.getNote("selected_username").isEmpty()) {
             username = userSession.getUser().getUsername();
         } else {
             username = userSession.getNote("selected_username");
